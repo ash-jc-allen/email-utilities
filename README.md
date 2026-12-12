@@ -306,7 +306,7 @@ composer larastan
 
 ## Security
 
-If you find any security related issues, please contact me directly at [mail@ashallendesign.co.uk](mailto:mail@ashallendesign.co.uk) to report it.
+Please see the [Security Policy](SECURITY.md) for reporting guidance.
 
 ## Contribution
 
