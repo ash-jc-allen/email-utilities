@@ -1,0 +1,79 @@
+name: Update disposable email domains
+
+on:
+  schedule:
+    - cron: '0 3 1 * *' # Monthly, at 03:00 UTC on the first day of each month.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-disposable-domains
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          ref: main
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      # This repository is a package, so Testbench supplies the Laravel application.
+      - name: Fetch disposable email domains
+        run: |
+          php <<'PHP'
+          <?php
+          require 'vendor/autoload.php';
+
+          $app = Orchestra\Testbench\Foundation\Application::create(options: [
+              'extra' => [
+                  'providers' => [AshAllenDesign\EmailUtilities\EmailUtilitiesProvider::class],
+              ],
+          ]);
+
+          $app['config']->set('email-utilities.disposable_email_list_path', getcwd().'/lists/disposable-domains.json');
+
+          $status = $app->make(Illuminate\Contracts\Console\Kernel::class)->call(
+              'email-utilities:fetch-disposable-domains',
+              [],
+              new Symfony\Component\Console\Output\ConsoleOutput(),
+          );
+
+          exit($status);
+          PHP
+
+      - name: Run tests
+        run: composer test
+
+      - name: Create or update pull request
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          add-paths: lists/disposable-domains.json
+          base: main
+          branch: codex/update-disposable-domains
+          commit-message: Update disposable email domains
+          title: Update disposable email domains
+          draft: true
+          body: |
+            Refreshes the bundled disposable email domain list using the
+            `email-utilities:fetch-disposable-domains` Artisan command.
+
+            Source: https://github.com/disposable-email-domains/disposable-email-domains
+
+            The package tests passed before this pull request was created or updated.
+            Please review the domain changes before merging and tagging a release.
