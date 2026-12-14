@@ -81,9 +81,7 @@ class FetchDisposableEmailDomains extends Command
         return collect($lines)
             ->map(fn (string $line): string => trim($line))
             ->filter()
-            ->filter(function (string $domain): bool {
-                return filter_var($domain, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME) !== false;
-            })
+            ->filter(fn (string $domain): bool => filter_var($domain, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME) !== false)
             ->values()
             ->all();
     }

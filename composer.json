@@ -25,7 +25,8 @@
     "orchestra/testbench": "^9.0|^10.0|^11.0",
     "phpunit/phpunit": "^11.0 || ^12.0",
     "larastan/larastan": "^3.0",
-    "friendsofphp/php-cs-fixer": "^3.88"
+    "friendsofphp/php-cs-fixer": "^3.88",
+    "rector/rector": "^2.0"
   },
   "autoload": {
     "psr-4": {
@@ -48,7 +49,9 @@
     "test": "vendor/bin/phpunit",
     "larastan": "vendor/bin/phpstan analyse",
     "cs": "vendor/bin/php-cs-fixer check",
-    "cs:fix": "vendor/bin/php-cs-fixer fix"
+    "cs:fix": "vendor/bin/php-cs-fixer fix",
+    "rector": "vendor/bin/rector process",
+    "rector:check": "vendor/bin/rector process --dry-run"
   },
   "minimum-stability": "dev",
   "prefer-stable": true
