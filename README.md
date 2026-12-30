@@ -190,6 +190,8 @@ new Email('hello@example.com')->domainIsNot(['test.com']); // true
 > [!NOTE]
 > Please note, the validation rules that are included with this package don't validate that a value is actually an email address. These rules are intended to be used in conjunction with Laravel's built-in `email` validation rule ([https://laravel.com/docs/12.x/validation#rule-email](https://laravel.com/docs/12.x/validation#rule-email)).
 
+The examples use Laravel's `bail` rule to skip the domain check if `required` or `email` fails.
+
 #### `EmailDomainIs` Rule
 
 The package provides an `AshAllenDesign\EmailUtilities\Rules\EmailDomainIs` validation rule that can be used to validate that the domain of an email address matches a given pattern. This is useful if you want to ensure that an email address belongs to a specific domain or set of domains, such as only allowing email addresses from your own organisation.
@@ -202,7 +204,7 @@ You can use the rule like so:
 use AshAllenDesign\EmailUtilities\Rules\EmailDomainIs;
 
 $request->validate([
-    'email' => ['required', 'email', new EmailDomainIs(patterns: ['example.com', '*.example.com'])],
+    'email' => ['bail', 'required', 'email', new EmailDomainIs(patterns: ['example.com', '*.example.com'])],
 ]);
 ```
 
@@ -218,7 +220,7 @@ You can use the rule like so:
 use AshAllenDesign\EmailUtilities\Rules\EmailDomainIsNot;
 
 $request->validate([
-    'email' => ['required', 'email', new EmailDomainIsNot(patterns: ['disposable.com', '*.disposable.com'])],
+    'email' => ['bail', 'required', 'email', new EmailDomainIsNot(patterns: ['disposable.com', '*.disposable.com'])],
 ]);
 ```
 
@@ -228,7 +230,7 @@ This validation rule also comes with a handy `disposable` method so you can quic
 use AshAllenDesign\EmailUtilities\Rules\EmailDomainIsNot;
 
 $request->validate([
-    'email' => ['required', 'email', EmailDomainIsNot::disposable()],
+    'email' => ['bail', 'required', 'email', EmailDomainIsNot::disposable()],
 ]);
 ```
 
