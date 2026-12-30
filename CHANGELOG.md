@@ -1,5 +1,10 @@
 # Changelog
 
+**v1.4.0 (released 2026-12-30):**
+
+- Added stricter verification checks for creating `AshAllenDesign\EmailUtilities\Email` instances. ([#26](https://github.com/ash-jc-allen/email-utilities/pull/26))
+- Updated `shivammathur/setup-php` from `2.40.0` to `2.41.0` for CI workflows. ([#35](https://github.com/ash-jc-allen/email-utilities/pull/35))
+
 **v1.3.0 (released 2026-12-14):**
 
 - Added support for `ashallendesign/laravel-config-validator` v3. ([#28](https://github.com/ash-jc-allen/email-utilities/pull/28))
