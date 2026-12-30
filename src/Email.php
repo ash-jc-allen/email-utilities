@@ -26,7 +26,7 @@ class Email
         $atPosition = strrpos($emailAddress, '@');
 
         if ($atPosition === false || $atPosition === 0 || $atPosition === strlen($emailAddress) - 1) {
-            throw InvalidEmailAddressException::forAddress($emailAddress);
+            throw new InvalidEmailAddressException('The provided value could not be parsed as an email address.');
         }
 
         $this->localPart = substr($emailAddress, 0, $atPosition);

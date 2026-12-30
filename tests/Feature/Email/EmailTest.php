@@ -40,7 +40,7 @@ class EmailTest extends TestCase
     public function exception_is_thrown_if_the_address_cannot_be_parsed(string $emailAddress): void
     {
         $this->expectException(InvalidEmailAddressException::class);
-        $this->expectExceptionMessage('The value ['.$emailAddress.'] could not be parsed as an email address.');
+        $this->expectExceptionMessageMatches('/\AThe provided value could not be parsed as an email address\.\z/');
 
         new Email($emailAddress);
     }
