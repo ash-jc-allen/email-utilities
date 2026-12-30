@@ -1,5 +1,15 @@
 # Changelog
 
+**v1.3.0 (released 2026-12-14):**
+
+- Added support for `ashallendesign/laravel-config-validator` v3. ([#28](https://github.com/ash-jc-allen/email-utilities/pull/28))
+- Added Rector and CI workflow to run Rector on pull requests. ([#34](https://github.com/ash-jc-allen/email-utilities/pull/34))
+- Added Laravel compatibility badge. ([1b57331](https://github.com/ash-jc-allen/email-utilities/commit/1b57331fbaf1905f8c2c8b5bd3d387796f3a365e))
+- Added security policy and improved Dependabot coverage. ([#29](https://github.com/ash-jc-allen/email-utilities/pull/29))
+- Updated the disposable domains list. ([#33](https://github.com/ash-jc-allen/email-utilities/pull/33))
+- Pinned GitHub Actions services to specific versions to improve security. ([#25](https://github.com/ash-jc-allen/email-utilities/pull/25))
+- Bumped `shivammathur/setup-php` and `actions/checkout` to remove advisory warnings in CI. ([#30](https://github.com/ash-jc-allen/email-utilities/pull/30), [#31](https://github.com/ash-jc-allen/email-utilities/pull/31))
+
 **v1.2.0 (released 2026-03-13):**
 
 - Added support for Laravel 13. ([#22](https://github.com/ash-jc-allen/email-utilities/pull/22))
