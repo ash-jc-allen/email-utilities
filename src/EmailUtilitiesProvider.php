@@ -7,7 +7,9 @@ namespace AshAllenDesign\EmailUtilities;
 use AshAllenDesign\ConfigValidator\Services\ConfigValidator;
 use AshAllenDesign\ConfigValidator\Services\Rule;
 use AshAllenDesign\EmailUtilities\Commands\FetchDisposableEmailDomains;
+use AshAllenDesign\EmailUtilities\Contracts\ListStore;
 use AshAllenDesign\EmailUtilities\Exceptions\ValidationException;
+use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 
 class EmailUtilitiesProvider extends ServiceProvider
@@ -18,6 +20,13 @@ class EmailUtilitiesProvider extends ServiceProvider
     public function register(): void
     {
         $this->mergeConfigFrom(path: __DIR__.'/../config/email-utilities.php', key: 'email-utilities');
+
+        $this->app->singleton(ListStoreManager::class);
+
+        $this->app->bind(
+            ListStore::class,
+            static fn (Application $app): ListStore => $app->make(ListStoreManager::class)->store(),
+        );
     }
 
     /**

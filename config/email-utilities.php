@@ -32,6 +32,27 @@ return [
 
     /*
     |-----------------------------------------------------------------------------------
+    | List Storage
+    |-----------------------------------------------------------------------------------
+    |
+    | Configure where the lists live when they are stored (for example, after
+    | running the "email-utilities:fetch-disposable-domains" command). When a
+    | store does not hold a list, the package's built-in copy is used.
+    |
+    | Supported drivers: "file".
+    |
+    | file     - Local file paths. Uses the "disposable_email_list_path" and
+    |            "role_accounts_list_path" options above.
+    |
+    */
+    'storage' => [
+
+        'driver' => 'file',
+
+    ],
+
+    /*
+    |-----------------------------------------------------------------------------------
     | Validate Config
     |-----------------------------------------------------------------------------------
     |
