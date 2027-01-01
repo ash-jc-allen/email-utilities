@@ -39,15 +39,24 @@ return [
     | running the "email-utilities:fetch-disposable-domains" command). When a
     | store does not hold a list, the package's built-in copy is used.
     |
-    | Supported drivers: "file".
+    | Supported drivers: "file", "disk".
     |
     | file     - Local file paths. Uses the "disposable_email_list_path" and
     |            "role_accounts_list_path" options above.
+    | disk     - A Laravel filesystem disk (e.g. "s3"). Useful when the local
+    |            filesystem is ephemeral, such as on serverless platforms.
     |
     */
     'storage' => [
 
         'driver' => 'file',
+
+        'disk' => [
+            // The filesystem disk to use. `null` uses your default disk.
+            'disk' => null,
+            'disposable_email_list_path' => 'email-utilities/disposable-domains.json',
+            'role_accounts_list_path' => 'email-utilities/role-accounts.json',
+        ],
 
     ],
 

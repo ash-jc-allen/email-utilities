@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AshAllenDesign\EmailUtilities;
 
 use AshAllenDesign\EmailUtilities\Contracts\ListStore;
+use AshAllenDesign\EmailUtilities\Stores\DiskListStore;
 use AshAllenDesign\EmailUtilities\Stores\FileListStore;
 use Illuminate\Support\Manager;
 use InvalidArgumentException;
@@ -38,5 +39,10 @@ class ListStoreManager extends Manager
     public function createFileDriver(): FileListStore
     {
         return new FileListStore();
+    }
+
+    public function createDiskDriver(): DiskListStore
+    {
+        return new DiskListStore();
     }
 }

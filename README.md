@@ -253,7 +253,7 @@ php artisan email-utilities:fetch-disposable-domains
 
 This command will fetch the latest list of disposable email address domains from [https://github.com/disposable-email-domains/disposable-email-domains](https://github.com/disposable-email-domains/disposable-email-domains) and store the list using the configured [list storage driver](#list-storage).
 
-Please note, if you're using the default `file` driver, you must set the `disposable_email_list_path` configuration option for this to work. If this option is left as `null` (the default value), the list will not be fetched.
+Please note, if you're using the default `file` driver, you must set the `disposable_email_list_path` configuration option for this to work. If this option is left as `null` (the default value), the list will not be fetched. The other drivers don't require this option.
 
 You may want to schedule this command to run on a regular basis to ensure that your list of disposable email address domains is always up-to-date. You can do this in your `routes/console.php` file like so:
 
@@ -295,11 +295,13 @@ Similar to the disposable email domains list, by default, the package uses a bui
 
 ### List Storage
 
-The `storage.driver` configuration option controls where the package reads and writes its lists:
+By default, the package reads and writes the lists using local file paths (the `file` driver), exactly as described above. However, local files aren't always a good fit. For example, on serverless or containerised platforms (such as Laravel Cloud or Vapor), the local filesystem is ephemeral and isn't shared between processes. A list written by a scheduled `email-utilities:fetch-disposable-domains` run would never be seen by your web requests, or would disappear on the next deploy.
+
+For these setups, you can choose where the lists are stored using the `storage.driver` configuration option:
 
 ```php
 'storage' => [
-    'driver' => 'file',
+    'driver' => 'disk', // "file" or "disk"
 ],
 ```
 
@@ -308,6 +310,19 @@ If the driver doesn't hold a list (for example, before the fetch command has run
 The available drivers are:
 
 - `file` — Local file paths, using the `disposable_email_list_path` and `role_accounts_list_path` options described above. This is the default. If a path is configured, the file must exist.
+
+- `disk` — A [Laravel filesystem disk](https://laravel.com/docs/filesystem), so the lists can live on S3 or any other configured disk:
+
+    ```php
+    'storage' => [
+        'driver' => 'disk',
+        'disk' => [
+            'disk' => 's3', // `null` uses your default disk
+            'disposable_email_list_path' => 'email-utilities/disposable-domains.json',
+            'role_accounts_list_path' => 'email-utilities/role-accounts.json',
+        ],
+    ],
+    ```
 
 You can also register your own driver by extending the `ListStoreManager` (for example, from a service provider's `boot` method) with a class implementing the `AshAllenDesign\EmailUtilities\Contracts\ListStore` interface:
 
