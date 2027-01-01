@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace AshAllenDesign\EmailUtilities\Tests\Feature\Lists;
 
 use AshAllenDesign\EmailUtilities\Lists\DisposableDomainList;
+use AshAllenDesign\EmailUtilities\Lists\ListType;
+use AshAllenDesign\EmailUtilities\ListStoreManager;
 use AshAllenDesign\EmailUtilities\Tests\Feature\TestCase;
+use AshAllenDesign\EmailUtilities\Tests\Support\InMemoryListStore;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Support\Facades\File;
 use PHPUnit\Framework\Attributes\Test;
@@ -58,6 +61,29 @@ class DisposableDomainListTest extends TestCase
         config(['email-utilities.disposable_email_list_path' => './tests/Feature/Lists/disposable-domains-test.json']);
 
         DisposableDomainList::get();
+    }
+
+    #[Test]
+    public function list_is_read_from_the_configured_store(): void
+    {
+        $store = new InMemoryListStore();
+        $store->put(ListType::DisposableDomains, ['customdomain.com', 'hellodomain.com']);
+
+        app(ListStoreManager::class)->extend('custom', fn (): InMemoryListStore => $store);
+
+        config(['email-utilities.storage.driver' => 'custom']);
+
+        $this->assertSame(['customdomain.com', 'hellodomain.com'], DisposableDomainList::get());
+    }
+
+    #[Test]
+    public function bundled_list_is_used_if_the_configured_store_does_not_hold_the_list(): void
+    {
+        app(ListStoreManager::class)->extend('custom', fn (): InMemoryListStore => new InMemoryListStore());
+
+        config(['email-utilities.storage.driver' => 'custom']);
+
+        $this->assertSame(File::json(ListType::DisposableDomains->bundledPath()), DisposableDomainList::get());
     }
 
     #[Test]
